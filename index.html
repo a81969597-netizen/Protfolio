@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فادي مرزق | الفضاء الرقمي الاحترافي</title>
+    <!-- خط Cairo الفخم -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #020617;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary-glow: #06b6d4;
+            --secondary-glow: #a855f7;
+            --cyber-glow: #ef4444;
+            --game-glow: #f59e0b;
+            --text-pure: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-pure);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 🌌 خلفية سينمائية متحركة عميقة */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.12;
+            animation: floatBlob 25s infinite alternate ease-in-out;
+        }
+        .blob-1 { background: var(--primary-glow); top: -20%; left: -10%; }
+        .blob-2 { background: var(--secondary-glow); bottom: -20%; right: -10%; animation-delay: 5s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 80px) scale(1.15); }
+        }
+
+        /* 🗂️ حاوية التحكم في الأقسام (تأثير الانتقال الفخم بين الصفحات) */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 140px 20px;
+            position: relative;
+            min-height: 85vh;
+        }
+
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* الكلاس السحري المسؤول عن إظهار القسم الحالي بحركة انسيابية */
+        .page-section.active-page {
+            display: block;
+            animation: dynamicEntry 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes dynamicEntry {
+            0% { opacity: 0; transform: translateY(30px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* 🏠 قسم الرئيسية الفاخر */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 35px;
+        }
+
+        .avatar-frame {
+            width: 100%; height: 100%;
+            border-radius: 45px;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            box-shadow: 0 20px 50px rgba(6, 182, 212, 0.3);
+            transition: transform 0.5s ease;
+        }
+        .avatar-frame:hover { transform: rotate(5deg) scale(1.05); }
+
+        .avatar-img {
+            width: 100%; height: 100%;
+            border-radius: 40px;
+            object-fit: cover;
+            background: var(--bg-base);
+        }
+
+        .hero-section h1 {
+            font-size: 50px;
+            font-weight: 900;
+            background: linear-gradient(to left, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .hero-section h2 {
+            font-size: 22px;
+            color: var(--primary-glow);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .hero-section p {
+            max-width: 650px;
+            font-size: 18px;
+            color: var(--text-dim);
+            line-height: 1.9;
+        }
+
+        /* 🛠️ قسم التخصصات والأدوات الجديد بالكامل */
+        .section-headline {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 45px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-headline::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; right: 0;
+            width: 50px; height: 5px;
+            background: var(--primary-glow);
+            border-radius: 10px;
+        }
+
+        .tech-stack-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .tech-row {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 35px;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .tech-row:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .row-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .row-icon { font-size: 35px; }
+        .row-header h3 { font-size: 24px; font-weight: 700; }
+
+        /* الألوان التفاعلية الفريدة لكل تخصص */
+        .tech-web h3 { color: var(--primary-glow); }
+        .tech-game h3 { color: var(--game-glow); }
+        .tech-cyber h3 { color: var(--cyber-glow); }
+
+        /* حاوية التاجات الذكية التي تتحرك وتتفاعل */
+        .badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 22px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تأثير التوهج النيون المتحرك عند لمس التاجات */
+        .tech-web .tech-badge:hover { background: rgba(6, 182, 212, 0.15); border-color: var(--primary-glow); color: #fff; transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2); }
+        .tech-game .tech-badge:hover { background: rgba(245, 158, 11, 0.15); border-color: var(--game-glow); color: #fff; transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2); }
+        .tech-cyber .tech-badge:hover { background: rgba(239, 68, 68, 0.15); border-color: var(--cyber-glow); color: #fff; transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2); }
+
+        /* 📱 قسم حسابات السوشيال ميديا */
+        .social-luxury-zone {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .luxury-button {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            padding: 35px 20px;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .luxury-button svg { width: 45px; height: 45px; fill: #fff; transition: transform 0.4s; }
+
+        .l-fb:hover { background: #1877f2; transform: translateY(-8px); box-shadow: 0 15px 30px rgba(24, 119, 242, 0.3); }
+        .l-ig:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366); transform: translateY(-8px); box-shadow: 0 15px 30px rgba(220, 39, 67, 0.3); }
+        .l-tk:hover { background: #000; border-color: #ff0050; transform: translateY(-8px); box-shadow: 0 15px 30px rgba(255, 0, 80, 0.2); }
+        .l-wa:hover { background: #25d366; color: #000; transform: translateY(-8px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3); }
+        .l-wa:hover svg { fill: #000; }
+        .luxury-button:hover svg { transform: scale(1.1) rotate(-5deg); }
+
+        /* 💰 قسم التوظيف وطلب الأعمال */
+        .bento-hire {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(2, 6, 23, 0.8));
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            border-radius: 35px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        }
+
+        .bento-hire h2 { font-size: 36px; margin-bottom: 20px; font-weight: 900; }
+        .bento-hire h2 span { color: #25d366; }
+        .bento-hire p { font-size: 18px; color: var(--text-dim); max-width: 700px; margin: 0 auto 40px; line-height: 1.8; }
+
+        .super-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #25d366;
+            color: #000;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .super-btn:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6); }
+        .super-btn svg { width: 26px; height: 26px; fill: #000; }
+
+        /* ⚓ شريط الماك والأيفون العائم المطوّر (Premium Bottom Dock) */
+        .bottom-dock-wrapper {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            width: 90%;
+            max-width: 580px;
+        }
+
+        .bottom-dock {
+            background: rgba(8, 14, 28, 0.5);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255,255,255,0.1);
+        }
+
+        .dock-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 700;
+            gap: 6px;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            padding: 10px 18px;
+            border-radius: 24px;
+            cursor: pointer;
+        }
+
+        /* الأشكال الهندسية داخل الدوك */
+        .dock-shape {
+            width: 18px; height: 18px;
+            border: 2px solid var(--text-dim);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .shape-home { border-radius: 50%; }
+        .shape-fields { transform: rotate(45deg); }
+        .shape-social { border-radius: 3px; }
+        .shape-hire { width: 22px; height: 14px; border-radius: 4px; }
+
+        /* التأثير الفاخر عند تنشيط الصفحة الحالية أو الوقوف عليها */
+        .dock-item:hover, .dock-item.active-dock {
+            color: var(--primary-glow);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-6px);
+        }
+
+        .dock-item:hover .dock-shape, .dock-item.active-dock .dock-shape {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 12px var(--primary-glow);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        /* توافق الشاشات للموبايل */
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 36px; }
+            .bottom-dock { padding: 8px 10px; }
+            .dock-item { padding: 8px 12px; font-size: 11px; }
+            .tech-row { padding: 25px; }
+            .row-header h3 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- موجات ضوئية متحركة خافتة جداً بالخلفية -->
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="main-container">
+
+        <!-- 🏠 الصفحة الأولى: الرئيسية -->
+        <section class="page-section active-page" id="page-home">
+            <div class="hero-section">
+                <div class="avatar-wrapper">
+                    <div class="avatar-frame">
+                        <img src="proto.png" alt="فادي مرزق" class="avatar-img">
+                    </div>
+                </div>
+                <h1>فادي مرزق</h1>
+                <h2>صانع العوالم الرقمية ومطور الأنظمة</h2>
+                <p>
+                    مرحباً بك في فضائي الخاص. أنا مطور ويب، مهندس بيئات ألعاب ثلاثية الأبعاد تفاعلية، وباحث في أنظمة الحماية والأمن السيبراني. تنقل بين الصفحات عبر الشريط السفلي لاستكشاف تخصصاتي وأدواتي البرمجية.
+                </p>
+            </div>
+        </section>
+
+        <!-- 🛠️ الصفحة الثانية: تخصصاتي وأدواتي (القسم المحدث بالكامل) -->
+        <section class="page-section" id="page-skills">
+            <h2 class="section-headline">بيئتي التقنية وأدواتي</h2>
+            
+            <div class="tech-stack-container">
+                
+                <!-- كارت تطوير المواقع -->
+                <div class="tech-row tech-web">
+                    <div class="row-header">
+                        <span class="row-icon">🌐</span>
+                        <h3>تطوير وهندسة الويب</h3>
+                    </div>
+                    <div class="badge-grid">
+                        <div class="tech-badge">HTML5</div>
+                        <div class="tech-badge">CSS3</div>
+                        <div class="tech-badge">JavaScript (ES6+)</div>
+                        <div class="tech-badge">Firebase Realtime DB</div>
+                        <div class="tech-badge">Firebase Auth</div>
+                        <div class="tech-badge">Web APIs</div>
+                        <div class="tech-badge">Responsive Design</div>
+                    </div>
+                </div>
+
+                <!-- كارت تطوير الألعاب -->
+                <div class="tech-row tech-game">
+                    <div class="row-header">
+                        <span class="row-icon">🎮</span>
+                        <h3>برمجة وتصميم الألعاب 3D</h3>
+                    </div>
+                    <div class="badge-grid">
+                        <div class="tech-badge">Three.js</div>
+                        <div class="tech-badge">Babylon.js</div>
+                        <div class="tech-badge">A-Frame</div>
+                        <div class="tech-badge">3D Physics & Collisions</div>
+                        <div class="tech-badge">WebGL Shaders</div>
+                        <div class="tech-badge">Game Logic Optimization</div>
+                        <div class="tech-badge">Mobile Touch Controls</div>
+                    </div>
+                </div>
+
+                <!-- كارت الأمن السيبراني -->
+                <div class="tech-row tech-cyber">
+                    <div class="row-header">
+                        <span class="row-icon">🛡️</span>
+                        <h3>الأمن السيبراني والهكر الأخلاقي</h3>
+                    </div>
+                    <div class="badge-grid">
+                        <div class="tech-badge">Kali Linux</div>
+                        <div class="tech-badge">Termux Environment</div>
+                        <div class="tech-badge">Network Penetration Testing</div>
+                        <div class="tech-badge">Aircrack-ng Suite</div>
+                        <div class="tech-badge">Nmap Security Scanner</div>
+                        <div class="tech-badge">Wireshark Analysis</div>
+                        <div class="tech-badge">Bash Scripting</div>
+                        <div class="tech-badge">Linux System Core</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 📱 الصفحة الثالثة: قنوات التواصل الشخصي -->
+        <section class="page-section" id="page-social">
+            <h2 class="section-headline">قنوات التواصل الشخصي</h2>
+            <div class="social-luxury-zone">
+                <a href="https://www.facebook.com/share/17rVAW8u9x/" target="_blank" class="luxury-button l-fb">
+                    <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
+                    <span>فيسبوك</span>
+                </a>
+                <a href="https://www.instagram.com/fadyf.d?igsh=MTBvYTBkOXF4OGFyNg==" target="_blank" class="luxury-button l-ig">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    <span>إنستجرام</span>
+                </a>
+                <a href="https://vt.tiktok.com/ZSC2x26LL/" target="_blank" class="luxury-button l-tk">
+                    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.05 1.69 4.18 1.12 1.13 2.62 1.76 4.17 1.88v3.94c-1.78-.04-3.54-.55-5-1.48v6.4c-.02 2.45-1.2 4.82-3.19 6.25-2.28 1.64-5.4 1.95-7.97.79-2.62-1.15-4.44-3.87-4.52-6.73-.12-3.5 2.43-6.7 5.9-7.25 1.11-.19 2.24-.08 3.3.3v4.13c-.8-.42-1.72-.56-2.6-.37-1.23.23-2.25 1.25-2.45 2.48-.37 1.96 1.05 3.86 3.02 4.02 1.52.15 3.02-.75 3.55-2.17.2-.5.27-1.04.26-1.58V.02z"/></svg>
+                    <span>تيك توك</span>
+                </a>
+                <a href="Https://wa.me/qr/J4ARFCQVAGB6J1" target="_blank" class="luxury-button l-wa">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.454L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.002-2.633-1.019-5.101-2.875-6.958C16.545 1.983 14.079 1.96 11.47 1.96c-5.442 0-9.866 4.415-9.869 9.85-.001 1.745.477 3.447 1.383 4.94l-1.004 3.666 3.754-.984c1.451.79 3.045 1.206 4.673 1.208zm11.162-7.603c-.301-.15-1.784-.879-2.06-.979-.277-.1-.478-.15-.68.15-.201.3-.778 1-.954 1.198-.176.2-.353.226-.654.076-.301-.15-1.272-.469-2.423-1.494-.895-.797-1.5-1.783-1.676-2.083-.176-.3-.019-.462.131-.611.135-.134.301-.35.452-.525.15-.175.201-.3.301-.5.1-.2.05-.375-.025-.525-.075-.15-.68-1.64-1.32-1.59-.2-.05-.38-.03-.53.12-.15.15-.58.57-.58 1.39s.6 1.62.68 1.73c.08.11 1.18 1.8 2.86 2.52.4.17.71.27.95.35.4.13.77.11 1.06.07.32-.05 1.06-.43 1.21-.85.15-.42.15-.78.1-.85-.05-.07-.2-.12-.5-.27z"/></svg>
+                    <span>واتساب الشخصي</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 💰 الصفحة الرابعة: لوحة طلب الأعمال والتوظيف -->
+        <section class="page-section" id="page-hire">
+            <div class="bento-hire">
+                <h2>جاهز لبدء <span>مشروعك البرمجي</span>؟</h2>
+                <p>
+                    احصل على بورتفوليو احترافي مخصص، أو منصة ويب متطورة، أو استشارة تقنية لبيئتك الرقمية. متاح للخدمات البرمجية الفاخرة الآن عبر الخط المخصص للأعمال.
+                </p>
+                <a href="https://wa.me/message/4BQLPDOWPR37K1" target="_blank" class="super-btn">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.454L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.002-2.633-1.019-5.101-2.875-6.958C16.545 1.983 14.079 1.96 11.47 1.96c-5.442 0-9.866 4.415-9.869 9.85-.001 1.745.477 3.447 1.383 4.94l-1.004 3.666 3.754-.984c1.451.79 3.045 1.206 4.673 1.208zm11.162-7.603c-.301-.15-1.784-.879-2.06-.979-.277-.1-.478-.15-.68.15-.201.3-.778 1-.954 1.198-.176.2-.353.226-.654.076-.301-.15-1.272-.469-2.423-1.494-.895-.797-1.5-1.783-1.676-2.083-.176-.3-.019-.462.131-.611.135-.134.301-.35.452-.525.15-.175.201-.3.301-.5.1-.2.05-.375-.025-.525-.075-.15-.68-1.64-1.32-1.59-.2-.05-.38-.03-.53.12-.15.15-.58.57-.58 1.39s.6 1.62.68 1.73c.08.11 1.18 1.8 2.86 2.52.4.17.71.27.95.35.4.13.77.11 1.06.07.32-.05 1.06-.43 1.21-.85.15-.42.15-.78.1-.85-.05-.07-.2-.12-.5-.27z"/></svg>
+                    <span>ابدأ مشروعك الاحترافي الآن</span>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ⚓ شريط الماك والأيفون العائم المطوّر بنظام التبديل الفوري (Active Tabs Dock) -->
+    <div class="bottom-dock-wrapper">
+        <div class="bottom-dock">
+            <div class="dock-item active-dock" onclick="switchPage('page-home', this)">
+                <div class="dock-shape shape-home"></div>
+                <span>الرئيسية</span>
+            </div>
+            <div class="dock-item" onclick="switchPage('page-skills', this)">
+                <div class="dock-shape shape-fields"></div>
+                <span>أدواتي</span>
+            </div>
+            <div class="dock-item" onclick="switchPage('page-social', this)">
+                <div class="dock-shape shape-social"></div>
+                <span>حساباتي</span>
+            </div>
+            <div class="dock-item" onclick="switchPage('page-hire', this)">
+                <div class="dock-shape shape-hire"></div>
+                <span>طلب شغل</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚙️ السكربت السحري لإدارة نظام الصفحات المنفصلة (Single Page Routing Engine) -->
+    <script>
+        function switchPage(pageId, element) {
+            // 1. إخفاء كافة الأقسام النشطة فوراً مع سحب كلاس الأكتيف
+            const allPages = document.querySelectorAll('.page-section');
+            allPages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+
+            // 2. إظهار القسم الجديد الذي تم الضغط عليه وتفعيل الأنميشن
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active-page');
+            }
+
+            // 3. إزالة كلاس التنشيط من أزرار الدوك القديمة وإضافته للزر الحالي
+            const allDockItems = document.querySelectorAll('.dock-item');
+            allDockItems.forEach(item => {
+                item.classList.remove('active-dock');
+            });
+            element.classList.add('active-dock');
+
+            // 4. رفع السكرول لأعلى الصفحة تلقائياً لتهيئة الرؤية الكاملة للقسم الجديد
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
